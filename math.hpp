@@ -3,12 +3,12 @@ bool isprime(ll ip_x){
 	return true;
 }
 
-vll eratosthenes(ll ert_x){
-	vll ert_v;
-	for(ll ert_i = 2; ert_i * ert_i <= ert_x; ert_i++) while(ert_x % ert_i == 0){
-		ert_v.push_back(ert_i);
-		ert_x /= ert_i;
+vll factorprime(ll fp_x){
+	vll fp_v;
+	for(ll fp_i = 2; fp_i * fp_i <= fp_x; fp_i++) while(fp_x % fp_i == 0){
+		fp_v.push_back(fp_i);
+		fp_x /= fp_i;
 	}
-	if(ert_x > 1) ert_v.push_back(ert_x);
-	return ert_v;
+	if(fp_x > 1) fp_v.push_back(fp_x);
+	return fp_v;
 }
