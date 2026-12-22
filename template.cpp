@@ -1,3 +1,4 @@
+// https://github.com/cookie3798/competitive-programming-library
 #include <bits/stdc++.h>
 
 #define rep(i, n) for(long long i = 0; i < (long long)(n); i++)
