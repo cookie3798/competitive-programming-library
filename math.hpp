@@ -12,3 +12,13 @@ vll primefactor(ll pf_x){
 	if(pf_x > 1) pf_v.push_back(pf_x);
 	return pf_v;
 }
+
+vll eratosthenes(ll ert_x){
+	vll ert_v;
+	vector<bool> ert_b(ert_x + 1, true);
+	rep1(ert_i, 2, ert_x + 1) if(ert_b[ert_i]){
+		ert_v.push_back(ert_i);
+		rep1(ert_j, 2, ert_x / ert_i + 1) ert_b[ert_i * ert_j] = false;
+	}
+	return ert_v;
+}
