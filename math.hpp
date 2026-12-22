@@ -3,12 +3,12 @@ bool isprime(ll ip_x){
 	return true;
 }
 
-vll factorprime(ll fp_x){
-	vll fp_v;
-	for(ll fp_i = 2; fp_i * fp_i <= fp_x; fp_i++) while(fp_x % fp_i == 0){
-		fp_v.push_back(fp_i);
-		fp_x /= fp_i;
+vll primefactor(ll pf_x){
+	vll pf_v;
+	for(ll pf_i = 2; pf_i * pf_i <= pf_x; pf_i++) while(pf_x % pf_i == 0){
+		pf_v.push_back(pf_i);
+		pf_x /= pf_i;
 	}
-	if(fp_x > 1) fp_v.push_back(fp_x);
-	return fp_v;
+	if(pf_x > 1) pf_v.push_back(pf_x);
+	return pf_v;
 }
