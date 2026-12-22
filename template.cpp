@@ -15,7 +15,7 @@
 #define chmin(a, b) if((a) > (b)) (a) = (b);
 #define chmax(a, b) if((a) < (b)) (a) = (b);
 #define inf ((long long)1 << 60)
-#define inf32 (1<<30)
+#define inf32 (1 << 30)
 #define mod 1000000007
 #define mod9 998244353
 #define eps 1e-9
