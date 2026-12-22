@@ -1,24 +1,41 @@
-bool isprime(ll ip_x){
-	for(ll ip_i = 2; ip_i * ip_i <= ip_x; ip_i++) if(ip_x % ip_i == 0) return false;
+bool isprime(ll x_ip){
+	for(ll i_ip = 2; i_ip * i_ip <= x_ip; i_ip++) if(x_ip % i_ip == 0) return false;
 	return true;
 }
 
-vll primefactor(ll pf_x){
-	vll pf_v;
-	for(ll pf_i = 2; pf_i * pf_i <= pf_x; pf_i++) while(pf_x % pf_i == 0){
-		pf_v.push_back(pf_i);
-		pf_x /= pf_i;
+vll primefactor(ll x_pf){
+	vll v_pf;
+	for(ll i_pf = 2; i_pf * i_pf <= x_pf; i_pf++) while(x_pf % i_pf == 0){
+		v_pf.push_back(i_pf);
+		x_pf /= i_pf;
 	}
-	if(pf_x > 1) pf_v.push_back(pf_x);
-	return pf_v;
+	if(x_pf > 1) v_pf.push_back(x_pf);
+	return v_pf;
 }
 
-vll eratosthenes(ll ert_x){
-	vll ert_v;
-	vector<bool> ert_b(ert_x + 1, true);
-	rep1(ert_i, 2, ert_x + 1) if(ert_b[ert_i]){
-		ert_v.push_back(ert_i);
-		rep1(ert_j, 2, ert_x / ert_i + 1) ert_b[ert_i * ert_j] = false;
+vll eratosthenes(ll x_ert){
+	vll v_ert;
+	vector<bool> b_ert(x_ert + 1, true);
+	rep1(i_ert, 2, x_ert + 1) if(b_ert[i_ert]){
+		v_ert.push_back(i_ert);
+		rep1(j_ert, 2, x_ert / i_ert + 1) b_ert[i_ert * j_ert] = false;
 	}
-	return ert_v;
+	return v_ert;
+}
+
+ll gcdivisor(ll x_gcd, ll y_gcd){
+	if(x_gcd == 0) return y_gcd;
+	return gcdivisor(y_gcd % x_gcd, x_gcd);
+}
+
+ll modpow(ll x_modp, ll y_modp, ll m_modp){
+	if(x_modp == 0) return 0;
+	else if(y_modp == 0) return 1;
+	else if(y_modp % 2 == 0){
+		ll x2_modp = modpow(x_modp, y_modp / 2, m_modp);
+		return x2_modp * x2_modp % m_modp;
+	}else{
+		ll y2_modp = modpow(x_modp, y_modp - 1, m_modp);
+		return y2_modp * x_modp % m_modp;
+	}
 }
