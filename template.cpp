@@ -9,8 +9,8 @@
 #define pf push_front
 #define mp make_pair
 #define mt make_tuple
-#define chmin(a, b) if((a) > (b)) (a) = (b);
-#define chmax(a, b) if((a) < (b)) (a) = (b);
+#define chmin(a, b) if((a) > (b)) (a) = (b)
+#define chmax(a, b) if((a) < (b)) (a) = (b)
 #define inf ((long long)1 << 60)
 #define inf32 ((long long)1 << 30)
 #define mod 1000000007
@@ -19,10 +19,10 @@
 #define fi first
 #define se second
 #define sz(v) ((long long)(v).size())
-#define Yes cout << "Yes" << endl;
-#define No cout << "No" << endl;
-#define YES cout << "YES" << endl;
-#define NO cout << "NO" << endl;
+#define Yes cout << "Yes" << endl
+#define No cout << "No" << endl
+#define YES cout << "YES" << endl
+#define NO cout << "NO" << endl
 
 using namespace std;
 using ll = long long;
