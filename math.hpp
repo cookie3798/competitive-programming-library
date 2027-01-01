@@ -1,44 +1,62 @@
-bool isprime(ll x_ip){
-	if(x_ip < 2) return false;
-	for(ll i_ip = 2; i_ip * i_ip <= x_ip; i_ip++) if(x_ip % i_ip == 0) return false;
+#pragma once
+#include <vector>
+
+namespace cp{
+
+using ll = long long;
+using vll = std::vector<ll>;
+
+inline bool isprime(ll x){
+	if(x < 2) return false;
+	for(ll i = 2; i <= x / i; i++) if(x % i == 0) return false;
 	return true;
 }
 
-vll primefactor(ll x_pf){
-	assert(x_pf >= 1);
-	vll v_pf;
-	for(ll i_pf = 2; i_pf * i_pf <= x_pf; i_pf++) while(x_pf % i_pf == 0){
-		v_pf.push_back(i_pf);
-		x_pf /= i_pf;
+inline vll primefactor(ll x){
+	vll v;
+	for(ll i = 2; i <= x / i; i++) while(x % i == 0){
+		v.push_back(i);
+		x /= i;
 	}
-	if(x_pf > 1) v_pf.push_back(x_pf);
-	return v_pf;
+	if(x > 1) v.push_back(x);
+	return v;
 }
 
-vll eratosthenes(ll x_ert){
-	vll v_ert;
-	vector<bool> b_ert(x_ert + 1, true);
-	rep1(i_ert, 2, x_ert + 1) if(b_ert[i_ert]){
-		v_ert.push_back(i_ert);
-		rep1(j_ert, i_ert, x_ert / i_ert + 1) b_ert[i_ert * j_ert] = false;
+inline vll eratosthenes(ll x){
+	vll v;
+	std::vector<bool> b(x + 1, true);
+	for(ll i = 2; i <= x; i++) if(b[i]){
+		v.push_back(i);
+		for(ll j = i; j <= x / i; j++) b[i * j] = false;
 	}
-	return v_ert;
+	return v;
 }
 
-ll gcdivisor(ll x_gcd, ll y_gcd){
-	if(x_gcd == 0) return y_gcd;
-	else return gcdivisor(y_gcd % x_gcd, x_gcd);
+inline ll gcdivisor(ll x, ll y){
+	if(x == 0) return y;
+	else return gcdivisor(y % x, x);
 }
 
-ll modpow(ll x_modp, ll y_modp, ll m_modp){
-	x_modp %= m_modp;
-	if(x_modp == 0) return 0;
-	else if(y_modp == 0) return 1;
-	else if(y_modp % 2 == 0){
-		ll x2_modp = modpow(x_modp, y_modp / 2, m_modp);
-		return (x2_modp * x2_modp) % m_modp;
+inline ll lcmultiple(ll x, ll y){
+	ll g = gcdivisor(x, y);
+	return x / g * y;
+}
+
+inline ll modpow(ll x, ll y, ll m){
+	x %= m;
+	if(y == 0) return 1 % m;
+	else if(x == 0) return 0;
+	else if(y % 2 == 0){
+		ll x_1 = modpow(x, y / 2, m);
+		return (x_1 * x_1) % m;
 	}else{
-		ll y2_modp = modpow(x_modp, y_modp - 1, m_modp);
-		return (y2_modp * x_modp) % m_modp;
+		ll y_1 = modpow(x, y - 1, m);
+		return (y_1 * x) % m;
 	}
+}
+
+inline ll modinv(ll x, ll m){
+	return modpow(x, m - 2, m);
+}
+
 }
