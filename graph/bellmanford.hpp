@@ -10,30 +10,30 @@ using vll = std::vector<ll>;
 inline bool bellmanford(ll x, vll& di, const std::vector<std::tuple<ll, ll, ll>>& ed){
 	constexpr ll inf = (long long)1 << 60;
 	ll n = di.size(), m = ed.size();
-	bool bo;
+	bool b;
 	di.assign(n, inf);
 	di[x] = 0;
 	for(ll i = 0; i < n - 1; i++){
-		bo = true;
+		b = true;
 		for(ll j = 0; j < m; j++){
-			ll a = std::get<0>(ed[j]), b = std::get<1>(ed[j]), c = std::get<2>(ed[j]);
-			if(di[a] != inf) if(di[b] > di[a] + c) bo = false, di[b] = di[a] + c;
+			ll x = std::get<0>(ed[j]), y = std::get<1>(ed[j]), z = std::get<2>(ed[j]);
+			if(di[x] != inf) if(di[y] > di[x] + z) b = false, di[y] = di[x] + z;
 		}
-		if(bo) return false;
+		if(b) return false;
 	}
-	bo = true;
+	b = true;
 	for(ll i = 0; i < m; i++){
-		ll a = std::get<0>(ed[i]), b = std::get<1>(ed[i]), c = std::get<2>(ed[i]);
-		if(di[a] != inf && di[a] != inf * -1) if(di[b] > di[a] + c) bo = false, di[b] = inf * -1;
+		ll x = std::get<0>(ed[i]), y = std::get<1>(ed[i]), z = std::get<2>(ed[i]);
+		if(di[x] != inf && di[x] != inf * -1) if(di[y] > di[x] + z) b = false, di[y] = inf * -1;
 	}
-	if(bo) return false;
+	if(b) return false;
 	for(ll i = 0; i < n - 1; i++){
-		bo = true;
+		b = true;
 		for(ll j = 0; j < m; j++){
-			ll a = std::get<0>(ed[j]), b = std::get<1>(ed[j]), c = std::get<2>(ed[j]);
-			if(di[a] == inf * -1) if(di[b] != inf * -1) bo = false, di[b] = inf * -1;
+			ll x = std::get<0>(ed[j]), y = std::get<1>(ed[j]);
+			if(di[x] == inf * -1) if(di[y] != inf * -1) b = false, di[y] = inf * -1;
 		}
-		if(bo) return true;
+		if(b) return true;
 	}
 	return true;
 }
