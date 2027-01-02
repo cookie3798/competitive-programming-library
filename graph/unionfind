@@ -1,0 +1,32 @@
+#pragma once
+#include <vector>
+
+namespace cp{
+
+using ll = long long;
+using vll = std::vector<ll>;
+
+inline ll dsu_leader(ll x, vll& pa){
+	if(pa[x] == x) return x;
+	ll ans = dsu_leader(pa[x], pa);
+	pa[x] = ans;
+	return ans;
+}
+
+inline bool dsu_same(ll x, ll y, vll& pa){
+	return dsu_leader(x, pa) == dsu_leader(y, pa);
+}
+
+inline bool dsu_merge(ll x, ll y, vll& pa, vll& si){
+	ll lx = dsu_leader(x, pa), ly = dsu_leader(y, pa);
+	if(lx == ly) return false;
+	if(si[lx] < si[ly]) pa[lx] = ly, si[ly] += si[lx];
+	else pa[ly] = lx, si[lx] += si[ly];
+	return true;
+}
+
+inline ll dsu_size(ll x, vll& pa, const vll& si){
+	return si[dsu_leader(x, pa)];
+}
+
+}
